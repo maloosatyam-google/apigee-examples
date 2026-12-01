@@ -26,7 +26,7 @@ SA_EMAIL="${PROXY_SA_EMAIL:-}"
 PACKAGE_ONLY=false
 PROXY_NAME="vertex-ai-router-v1"
 BASE_PATH="/vertex-router/v1"
-DEV_EMAIL="${DEVELOPER_EMAIL:-router-demo@example.com}"
+DEV_EMAIL="${DEVELOPER_EMAIL:-gateway-sandbox@example.com}"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -197,13 +197,13 @@ PY
   ok "Applied API Product: ${PROD_NAME}"
 done
 
-# 6. Ensure sample Developer & two persona Developer Apps
-log "6. Provisioning sample Developer & Persona Apps"
+# 6. Ensure shared Gateway Sandbox Developer & two persona Developer Apps
+log "6. Provisioning shared Gateway Sandbox Developer & Persona Apps"
 code=$(curl -4 -s -o /dev/null -w "%{http_code}" -H "Authorization: Bearer ${TOKEN}" "${APIGEE_API}/developers/${DEV_EMAIL}")
 if [[ "${code}" != "200" ]]; then
   apigee_call POST "${APIGEE_API}/developers" \
     -H "Content-Type: application/json" \
-    -d "{\"email\":\"${DEV_EMAIL}\",\"firstName\":\"Router\",\"lastName\":\"Demo\",\"userName\":\"router-demo\"}" >/dev/null
+    -d "{\"email\":\"${DEV_EMAIL}\",\"firstName\":\"Gateway\",\"lastName\":\"Sandbox\",\"userName\":\"gateway-sandbox\"}" >/dev/null
 fi
 
 get_or_create_app_key() {

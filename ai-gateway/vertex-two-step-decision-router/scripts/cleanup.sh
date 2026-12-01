@@ -14,7 +14,7 @@ fi
 
 ORG="${APIGEE_ORG:-}"
 ENV="${APIGEE_ENV:-dev}"
-DEV_EMAIL="${DEVELOPER_EMAIL:-router-demo@example.com}"
+DEV_EMAIL="${DEVELOPER_EMAIL:-gateway-sandbox@example.com}"
 PROXY_NAME="vertex-two-step-router-v1"
 
 while [[ $# -gt 0 ]]; do
@@ -36,6 +36,17 @@ for app in "vertex-two-step-engineering-app" "vertex-two-step-support-app"; do
   curl -4 -s -X DELETE -H "Authorization: Bearer ${TOKEN}" \
     "${APIGEE_API}/developers/${DEV_EMAIL}/apps/${app}" >/dev/null || true
 done
+
+# Delete the shared sample developer only if no apps from other examples remain on it.
+REMAINING_APPS=$(curl -4 -s -H "Authorization: Bearer ${TOKEN}" "${APIGEE_API}/developers/${DEV_EMAIL}" \
+  | python3 -c 'import sys,json
+try:
+  d=json.load(sys.stdin); print(len(d.get("apps",[])))
+except Exception: print("1")' || echo "1")
+if [[ "${REMAINING_APPS}" == "0" ]]; then
+  curl -4 -s -X DELETE -H "Authorization: Bearer ${TOKEN}" \
+    "${APIGEE_API}/developers/${DEV_EMAIL}" >/dev/null || true
+fi
 
 for prod in "vertex-two-step-engineering" "vertex-two-step-support"; do
   curl -4 -s -X DELETE -H "Authorization: Bearer ${TOKEN}" \

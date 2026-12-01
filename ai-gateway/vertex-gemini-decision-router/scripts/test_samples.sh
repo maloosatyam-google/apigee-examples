@@ -30,7 +30,7 @@ while [[ $# -gt 0 ]]; do
   shift
 done
 
-DEV_EMAIL="${DEVELOPER_EMAIL:-router-demo@example.com}"
+DEV_EMAIL="${DEVELOPER_EMAIL:-gateway-sandbox@example.com}"
 
 # Auto-discover host & sample app keys from Apigee when APIGEE_ORG is set and keys aren't provided
 if [[ -n "${APIGEE_ORG:-}" ]] && { [[ -z "${APIGEE_HOST:-}" ]] || [[ -z "${ENG_API_KEY:-}" ]]; }; then

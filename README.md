@@ -68,6 +68,7 @@ apigee-examples/
 - An existing **Apigee X** organization and environment (with northbound HTTPS access)
 - `gcloud` CLI authenticated (`gcloud auth login`), `curl`, `zip`, `python3`, and `node >= 20` (for offline tests)
 - Permissions on the target GCP project to enable `aiplatform.googleapis.com` and `generativelanguage.googleapis.com` and deploy Apigee proxies with a runtime Service Account
+- **Shared Sample Developer**: Every example's `deploy.sh` registers its sample Developer Apps under a single shared generic developer — **`Gateway Sandbox`** (`gateway-sandbox@example.com`, overridable via `DEVELOPER_EMAIL`) — so deploying multiple examples does not clutter the Apigee organization with per-example synthetic developers. Each `cleanup.sh` deletes its own apps and removes `gateway-sandbox@example.com` only if no apps from other examples remain.
 
 ---
 
