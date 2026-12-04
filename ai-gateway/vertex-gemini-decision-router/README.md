@@ -11,7 +11,7 @@ Callers send prompts to a single `/models/auto:generateContent` or `/models/auto
 | Capability | What It Solves | Apigee Policies Behind the Scenes |
 |---|---|---|
 | **Single gateway key (zero GCP credentials on clients)** | Apps & IDEs authenticate with a revocable Apigee key while Apigee signs into Gemini Decision 1 & Vertex AI via IAM | `EV-ExtractAPIKey` + `VA-VerifyAPIKey` + `AM-RemoveAuthorization` + `<GoogleAccessToken>` |
-| **Zero-output-token smart routing (`/models/auto`)** | Routes greetings/lookups to cheap Flash-Lite, everyday chat to Hydrogen, coding to Argon, and hard reasoning/proofs to Carbon using 100% native XML policies | `AM-PrepRouterRequest` + `SC-ModelRouter` (`gemini-decision-1`) + `EV-ParseDecisionResponse` + `AM-AcceptDecision` + `AM-Route*` |
+| **Zero-output-token smart routing (`/models/auto`)** | Routes greetings/lookups to cheap Flash-Lite, everyday chat to Hydrogen, coding to Neon, and hard reasoning/proofs to Carbon using 100% native XML policies | `AM-PrepRouterRequest` + `SC-ModelRouter` (`gemini-decision-1`) + `EV-ParseDecisionResponse` + `AM-AcceptDecision` + `AM-Route*` |
 | **Per-team model tiers without proxy redeployments** | Engineering & Support can call the exact same `/models/auto` endpoint and land on different model tiers based on their API key | API Product custom attributes (`routing.model.<category>`, `routing.confidence.min`) |
 | **Traffic spike & token budget enforcement** | Stops runaway client loops before calling either the router or Vertex AI, and counts tokens across buffered & SSE streams | `SA-SpikeArrest` + `LTQ-TokenEnforce` / `LTQ-TokenCount` / `LTQ-TokenCountSSE` |
 | **Buffered & live SSE streaming parity** | Dedicated buffered and 300s SSE streaming targets prevent buffering delays while capturing unified analytics & Cloud Logs | `gemini-vertex-target` + `gemini-vertex-stream-target` (`<EventFlow>`) + `DC-ModelAnalytics` + `ML-CloudLogging` |
@@ -57,8 +57,8 @@ Both API Products ship in [`products/`](products/) and work against the exact sa
 
 | Router Category (`choice`) | `vertex-router-engineering` (`engineering_tier.json`) | `vertex-router-support` (`support_tier.json`) |
 |---|---|---|
-| **`coding`** | `gemini-4-argon` | `gemini-4-hydrogen` |
-| **`deep_reasoning`** | `gemini-4-carbon` | `gemini-4-argon` |
+| **`coding`** | `gemini-4-neon` | `gemini-4-hydrogen` |
+| **`deep_reasoning`** | `gemini-4-carbon` | `gemini-4-neon` |
 | **`general`** | `gemini-4-hydrogen` | `gemini-3.5-flash-lite` |
 | **`simple`** | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` |
 
@@ -93,7 +93,7 @@ cp .env.example .env
 ### 3. Test Auto-Routing & Direct Calls
 
 ```bash
-# Auto-routed coding prompt (Engineering key -> gemini-4-argon)
+# Auto-routed coding prompt (Engineering key -> gemini-4-neon)
 curl -si -X POST "https://${APIGEE_HOST}/vertex-router/v1/models/auto:generateContent" \
   -H "Content-Type: application/json" \
   -H "x-apikey: ${ENG_API_KEY}" \
@@ -108,7 +108,7 @@ Sample response headers:
 
 ```http
 HTTP/2 200
-x-gateway-model: gemini-4-argon
+x-gateway-model: gemini-4-neon
 x-auto-routed: true
 x-gateway-routing-tier: vertex-router-engineering
 x-gateway-router-engine: gemini-decision-1

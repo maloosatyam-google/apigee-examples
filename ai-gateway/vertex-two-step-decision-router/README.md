@@ -33,7 +33,7 @@ flowchart LR
     Gate -->|"Yes (AM-AcceptStep1Decision)"| Resolve["Native AM-Route*<br/>verifyapikey...routing.model.&lt;cat&gt;"]
     Gate -->|"No (&lt; 0.70 Ambiguous)"| Step2["Step 2: SC-Step2FlashLiteRouter<br/>Vertex AI gemini-3.5-flash-lite<br/>EV-ParseStep2FlashLite + jsonPath()"]
     Step2 --> Resolve
-    Resolve --> Target["Vertex AI Gemini Target<br/>(Buffered or SSE Stream)<br/>Carbon / Argon / Hydrogen / Flash-Lite"]
+    Resolve --> Target["Vertex AI Gemini Target<br/>(Buffered or SSE Stream)<br/>Carbon / Neon / Hydrogen / Flash-Lite"]
 ```
 
 ---
@@ -44,8 +44,8 @@ Both API Products ship in [`products/`](products/) and work against the exact sa
 
 | Final Category | `vertex-two-step-engineering` (`engineering_tier.json`) | `vertex-two-step-support` (`support_tier.json`) |
 |---|---|---|
-| **`coding`** | `gemini-4-argon` | `gemini-4-hydrogen` |
-| **`deep_reasoning`** | `gemini-4-carbon` | `gemini-4-argon` |
+| **`coding`** | `gemini-4-neon` | `gemini-4-hydrogen` |
+| **`deep_reasoning`** | `gemini-4-carbon` | `gemini-4-neon` |
 | **`general`** | `gemini-4-hydrogen` | `gemini-3.5-flash-lite` |
 | **`simple`** | `gemini-3.5-flash-lite` | `gemini-3.5-flash-lite` |
 
@@ -57,7 +57,7 @@ Both API Products ship in [`products/`](products/) and work against the exact sa
 
 ```http
 # Fast-Path Response (Step 1 >= 70% confidence — Step 2 skipped)
-x-gateway-model: gemini-4-argon
+x-gateway-model: gemini-4-neon
 x-auto-routed: true
 x-gateway-routing-tier: vertex-two-step-engineering
 x-gateway-router-step: step1-decision-1
@@ -73,7 +73,7 @@ x-gateway-router-step2-tokens: 0
 
 ```http
 # Escalated Response (Step 1 < 70% confidence -> Step 2 Gemini 3.5 Flash-Lite)
-x-gateway-model: gemini-4-argon
+x-gateway-model: gemini-4-neon
 x-auto-routed: true
 x-gateway-routing-tier: vertex-two-step-engineering
 x-gateway-router-step: step2-flash-lite
@@ -127,11 +127,11 @@ Sample live output from `./scripts/test_samples.sh`:
 --------------------------------------------------------------------------------------------------------------------------------
 1   Simple lookup (Step 1 >= 70% fast pat  simple (0.94)         step1-decision-1   simple          gemini-3.5-flash-lite PASS
 2   General writing (Step 1 >= 70% fast p  general (0.98)        step1-decision-1   general         gemini-4-hydrogen    PASS
-3   Coding on Engineering persona (-> Arg  coding (0.99)         step1-decision-1   coding          gemini-4-argon       PASS
+3   Coding on Engineering persona (-> Neo  coding (0.99)         step1-decision-1   coding          gemini-4-neon       PASS
 4   Same coding prompt on Support (-> Hyd  coding (0.99)         step1-decision-1   coding          gemini-4-hydrogen    PASS
 5   Deep reasoning (-> Carbon)             deep_reasoning (0.99) step1-decision-1   deep_reasoning  gemini-4-carbon      PASS
 6   Ambiguous exec+curl prompt (< 70% ->   deep_reasoning (0.40) step2-flash-lite   deep_reasoning  gemini-4-carbon      PASS
-7   Ambiguous Slack+SQL prompt (< 70% ->   coding (0.45)         step2-flash-lite   coding          gemini-4-argon       PASS
+7   Ambiguous Slack+SQL prompt (< 70% ->   coding (0.45)         step2-flash-lite   coding          gemini-4-neon       PASS
 8   SSE streaming auto-routed request      simple (0.98)         step1-decision-1   simple          gemini-3.5-flash-lite PASS
 ```
 

@@ -21,13 +21,13 @@
   },
   {
     "id": "step1-coding-engineering",
-    "title": "Coding on Engineering persona (-> Argon)",
+    "title": "Coding on Engineering persona (-> Neon)",
     "persona": "engineering",
     "stream": false,
     "prompt": "Write a Python function implementing binary search on a sorted list with type annotations.",
     "expected_step": "step1-decision-1",
     "expected_category": "coding",
-    "expected_model": "gemini-4-argon"
+    "expected_model": "gemini-4-neon"
   },
   {
     "id": "step1-coding-support",
@@ -67,7 +67,7 @@
     "prompt": "Draft a brief Slack note explaining why our checkout SQL query slowed down and include a 2-line CREATE INDEX snippet.",
     "expected_step": "step2-flash-lite",
     "expected_category": "coding",
-    "expected_model": "gemini-4-argon"
+    "expected_model": "gemini-4-neon"
   },
   {
     "id": "sse-streaming-two-step",

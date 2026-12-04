@@ -66,7 +66,7 @@ if [[ "${CODE}" == "200" ]]; then
   MOD_HDR="$(hdr x-gateway-model "${HDR_F}")"
   CONF_HDR="$(hdr x-gateway-router-step1-confidence "${HDR_F}")"
   S2_TOK="$(hdr x-gateway-router-step2-tokens "${HDR_F}")"
-  if [[ "${STEP_HDR}" == "step1-decision-1" && "${CAT_HDR}" == "coding" && "${MOD_HDR}" == "gemini-4-argon" && "${S2_TOK}" == "0" ]]; then
+  if [[ "${STEP_HDR}" == "step1-decision-1" && "${CAT_HDR}" == "coding" && "${MOD_HDR}" == "gemini-4-neon" && "${S2_TOK}" == "0" ]]; then
     pass "Step 1 fast-path handled clear prompt (step=${STEP_HDR}, conf=${CONF_HDR}, model=${MOD_HDR}, step2_tokens=${S2_TOK})"
   else
     fail "Unexpected Step 1 headers: step=${STEP_HDR}, cat=${CAT_HDR}, conf=${CONF_HDR}, model=${MOD_HDR}, step2_tokens=${S2_TOK}"
@@ -127,7 +127,7 @@ if [[ -n "${SUP_KEY}" ]]; then
   if [[ "${PCODE}" == "200" ]]; then
     SUP_MOD="$(hdr x-gateway-model "${SUP_HDR}")"
     [[ "${SUP_MOD}" == "gemini-4-hydrogen" ]] \
-      && pass "Support persona routed coding to '${SUP_MOD}' (vs 'gemini-4-argon' on Engineering)" \
+      && pass "Support persona routed coding to '${SUP_MOD}' (vs 'gemini-4-neon' on Engineering)" \
       || fail "Expected gemini-4-hydrogen for Support coding, got ${SUP_MOD}"
   else
     fail "Support persona call failed with HTTP ${PCODE}: $(head -c 300 "${SUP_BODY}")"

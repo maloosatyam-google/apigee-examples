@@ -90,7 +90,7 @@ check_auto_route() {
 }
 
 check_auto_route "simple" "gemini-3.5-flash-lite" "Hi! What is the capital city of Japan?"
-check_auto_route "coding" "gemini-4-argon" "Write a Python function implementing Dijkstra shortest path using heapq with unit tests."
+check_auto_route "coding" "gemini-4-neon" "Write a Python function implementing Dijkstra shortest path using heapq with unit tests."
 check_auto_route "deep_reasoning" "gemini-4-carbon" "Analyze the CAP theorem and consensus latency trade-offs between multi-region Spanner TrueTime and Raft quorum replication under asymmetric network partitions, and derive a formal availability bound."
 
 log "5. Auto-Routing over Server-Sent Events (/models/auto:streamGenerateContent?alt=sse)"
@@ -121,7 +121,7 @@ if [[ -n "${SUP_KEY}" ]]; then
     SUP_MOD="$(hdr x-gateway-model "${SUP_HDR}")"
     SUP_CAT="$(hdr x-gateway-router-category "${SUP_HDR}")"
     if [[ "${SUP_CAT}" == "coding" && "${SUP_MOD}" == "gemini-4-hydrogen" ]]; then
-      pass "Support persona routed '${SUP_CAT}' to '${SUP_MOD}' (vs 'gemini-4-argon' on Engineering)"
+      pass "Support persona routed '${SUP_CAT}' to '${SUP_MOD}' (vs 'gemini-4-neon' on Engineering)"
     else
       fail "Expected Support coding -> gemini-4-hydrogen, got category=${SUP_CAT} model=${SUP_MOD}"
     fi

@@ -25,7 +25,7 @@ const PRODUCT_SPECS = {
   "engineering_tier.json": {
     name: "vertex-two-step-engineering",
     routing: {
-      coding: "gemini-4-argon",
+      coding: "gemini-4-neon",
       deep_reasoning: "gemini-4-carbon",
       general: "gemini-4-hydrogen",
       simple: "gemini-3.5-flash-lite",
@@ -35,7 +35,7 @@ const PRODUCT_SPECS = {
     name: "vertex-two-step-support",
     routing: {
       coding: "gemini-4-hydrogen",
-      deep_reasoning: "gemini-4-argon",
+      deep_reasoning: "gemini-4-neon",
       general: "gemini-3.5-flash-lite",
       simple: "gemini-3.5-flash-lite",
     },
@@ -328,7 +328,7 @@ describe("2. Step 1 Native Fast-Path (>= 0.70 confidence -> Gemini Decision 1, S
       assert.strictEqual(vars["flow.routerStep"], "step1-decision-1");
       assert.strictEqual(vars["flow.routerEngine"], "gemini-decision-1");
       assert.strictEqual(vars["flow.routerCategory"], "coding");
-      assert.strictEqual(vars["flow.target_model"], "gemini-4-argon");
+      assert.strictEqual(vars["flow.target_model"], "gemini-4-neon");
       assert.strictEqual(vars["flow.quota_model"], "auto");
       assert.strictEqual(vars["flow.step1InputTokens"], "175");
       assert.strictEqual(vars["flow.step2Tokens"], "0");
@@ -376,7 +376,7 @@ describe("3. Step 2 Native Escalation (< 0.70 confidence -> Gemini 3.5 Flash-Lit
     });
     assert.strictEqual(step2Called, true);
     assert.strictEqual(vars["flow.routerStep"], "step2-flash-lite");
-    assert.strictEqual(vars["flow.target_model"], "gemini-4-argon");
+    assert.strictEqual(vars["flow.target_model"], "gemini-4-neon");
   });
 });
 
@@ -390,7 +390,7 @@ describe("4. Multi-Stage Resilience, Persona Mapping & SSE Accounting", () => {
     });
     assert.strictEqual(step2Called, true);
     assert.strictEqual(vars["flow.routerStep"], "step2-flash-lite");
-    assert.strictEqual(vars["flow.target_model"], "gemini-4-argon");
+    assert.strictEqual(vars["flow.target_model"], "gemini-4-neon");
   });
 
   it("falls back to routing.model.general when both Step 1 (< 0.70) and Step 2 fail", () => {
@@ -413,7 +413,7 @@ describe("4. Multi-Stage Resilience, Persona Mapping & SSE Accounting", () => {
     const sup = runNativeAutoRoutingFlow({ prompt: "Analyze", step1Body: s1, step2Body: s2, productFile: "support_tier.json" });
 
     assert.strictEqual(eng.vars["flow.target_model"], "gemini-4-carbon");
-    assert.strictEqual(sup.vars["flow.target_model"], "gemini-4-argon");
+    assert.strictEqual(sup.vars["flow.target_model"], "gemini-4-neon");
   });
 
   it("triggers RF-MissingRoutingConfig when product lacks routing.model.* attributes", () => {

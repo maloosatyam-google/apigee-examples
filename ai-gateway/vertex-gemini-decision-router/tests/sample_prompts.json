@@ -19,12 +19,12 @@
   },
   {
     "id": "coding-engineering-tier",
-    "title": "Coding (Engineering persona -> Argon)",
+    "title": "Coding (Engineering persona -> Neon)",
     "persona": "engineering",
     "stream": false,
     "prompt": "Write a Python function implementing binary search on a sorted list with type annotations.",
     "expected_category": "coding",
-    "expected_model": "gemini-4-argon"
+    "expected_model": "gemini-4-neon"
   },
   {
     "id": "coding-support-tier",

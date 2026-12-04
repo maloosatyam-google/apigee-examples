@@ -27,7 +27,7 @@ const PRODUCT_SPECS = {
   "engineering_tier.json": {
     name: "vertex-router-engineering",
     routing: {
-      coding: "gemini-4-argon",
+      coding: "gemini-4-neon",
       deep_reasoning: "gemini-4-carbon",
       general: "gemini-4-hydrogen",
       simple: "gemini-3.5-flash-lite",
@@ -37,7 +37,7 @@ const PRODUCT_SPECS = {
     name: "vertex-router-support",
     routing: {
       coding: "gemini-4-hydrogen",
-      deep_reasoning: "gemini-4-argon",
+      deep_reasoning: "gemini-4-neon",
       general: "gemini-3.5-flash-lite",
       simple: "gemini-3.5-flash-lite",
     },
@@ -292,7 +292,7 @@ describe("3. Native XML Routing — Calibrated categories, persona tiers & resil
     const sup = runNativeSingleStepRouting({ routerContent: body, productFile: "support_tier.json" });
 
     assert.strictEqual(eng["flow.target_model"], "gemini-4-carbon");
-    assert.strictEqual(sup["flow.target_model"], "gemini-4-argon");
+    assert.strictEqual(sup["flow.target_model"], "gemini-4-neon");
   });
 
   it("falls back to routing.model.general when confidence < 0.55 or callout fails", () => {

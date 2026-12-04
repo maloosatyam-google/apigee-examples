@@ -1,7 +1,7 @@
 {
   "name": "vertex-two-step-engineering",
   "displayName": "Vertex 2-Step Router - Engineering & Platform",
-  "description": "Full Gemini 4 tier with 2-step routing (Step 1: Gemini Decision 1 >= 70% confidence; Step 2: Gemini 3.5 Flash-Lite < 70% confidence): coding -> gemini-4-argon, deep_reasoning -> gemini-4-carbon, general -> gemini-4-hydrogen, simple -> gemini-3.5-flash-lite.",
+  "description": "Full Gemini 4 tier with 2-step routing (Step 1: Gemini Decision 1 >= 70% confidence; Step 2: Gemini 3.5 Flash-Lite < 70% confidence): coding -> gemini-4-neon, deep_reasoning -> gemini-4-carbon, general -> gemini-4-hydrogen, simple -> gemini-3.5-flash-lite.",
   "approvalType": "auto",
   "environments": [
     "dev"
@@ -17,7 +17,7 @@
     },
     {
       "name": "routing.model.coding",
-      "value": "gemini-4-argon"
+      "value": "gemini-4-neon"
     },
     {
       "name": "routing.model.deep_reasoning",
@@ -92,7 +92,7 @@
             "methods": [
               "POST"
             ],
-            "model": "gemini-4-argon"
+            "model": "gemini-4-neon"
           }
         ],
         "llmTokenQuota": {
